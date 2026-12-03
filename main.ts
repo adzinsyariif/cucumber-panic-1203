@@ -12,8 +12,11 @@ import { fileURLToPath } from "node:url";
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 
-const rawOutDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-const outDir = isAbsolute(rawOutDir) ? rawOutDir : join(scriptDir, rawOutDir);
+const rawOutDir =
+  process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+const outDir = isAbsolute(rawOutDir)
+  ? rawOutDir
+  : join(scriptDir, rawOutDir);
 
 const srcPath = join(scriptDir, "POST.json");
 const raw = readFileSync(srcPath, "utf8");
